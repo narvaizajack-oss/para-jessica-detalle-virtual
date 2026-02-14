@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Jesica 🌻🍫</title>
+
+    <meta property="og:title" content="Tengo algo para ti... 🌻" />
+    <meta property="og:description" content="Un pequeño detalle digital por el día de la amistad. (No es virus, lo prometo 😉)" />
+    <meta property="og:image" content="https://em-content.zobj.net/source/microsoft-teams/337/sunflower_1f33b.png" />
+    <meta property="og:image:width" content="300" />
+    <meta property="og:image:height" content="300" />
+    <meta property="og:type" content="website" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Permanent+Marker&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2ed573;
+            --accent-color: #ffa502;
+            --text-dark: #2f3542;
+            --text-light: #57606f;
+            --bg-cool-1: #2b5876;
+            --bg-cool-2: #4e4376;
+            --bg-warm-1: #f6d365;
+            --bg-warm-2: #fda085;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--bg-cool-1) 0%, var(--bg-cool-2) 100%);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            transition: background 1.5s ease;
+        }
+
+        body.warm-mode {
+            background: linear-gradient(135deg, var(--bg-warm-1) 0%, var(--bg-warm-2) 100%);
+        }
+
+        /* --- TARJETA --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            position: relative;
+            border-bottom: 6px solid var(--primary-color);
+            transition: all 0.5s ease;
+            min-height: 500px; 
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; 
+            z-index: 10; 
+            backdrop-filter: blur(10px);
+            scrollbar-width: none;
+        }
+        .card::-webkit-scrollbar { display: none; }
+
+        /* --- CONTROL DE PASOS --- */
+        .step-container {
+            width: 100%;
+            display: none;
+            animation: fadeIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .step-container.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1 {
+            font-family: 'Permanent Marker', cursive;
+            color: var(--text-dark);
+            font-size: 2rem;
+            margin: 10px 0;
+            line-height: 1.1;
+        }
+
+        p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* --- ELEMENTOS GRÁFICOS --- */
+        .photo-area {
+            width: 120px;
+            height: 120px;
+            background-color: #f1f2f6;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+
+        .static-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+        }
+
+        .big-emoji {
+            font-size: 4.5rem;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .big-emoji:hover { transform: scale(1.2) rotate(10deg); }
+        .big-emoji.delay { animation-delay: 1.5s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- BOTONES --- */
+        .btn {
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 280px;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active { transform: scale(0.95); }
+        .btn-reveal { background: var(--primary-color); }
+        .btn-gift { background: var(--accent-color); display: none; margin-top: 15px; }
+        .btn-receive { background: var(--secondary-color); }
+        .btn-poem { background: #6c5ce7; font-size: 0.9rem; margin-top: 15px; }
+        .btn-read-real { background: #e84393; font-size: 1.1rem; margin-top: 25px; box-shadow: 0 5px 20px rgba(232, 67, 147, 0.4); z-index: 10001; }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn:hover::after { left: 100%; }
+
+        .indirecta-box {
+            display: none;
+            margin-top: 15px;
+            background: #f1f2f6;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid var(--secondary-color);
+            text-align: left;
+            animation: slideDown 0.5s ease;
+        }
+        .indirecta-text {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* --- OVERLAY 1: DEDICATORIA --- */
+        #fullscreen-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 62, 80, 0.98);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            color: white;
+        }
+        .overlay-content {
+            max-width: 600px;
+            text-align: center;
+            animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .dedicatoria-text-full {
+            color: #ecf0f1;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .highlight-name {
+            color: #ff4757;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        /* --- OVERLAY 2: POEMA ESTRELLADO --- */
+        #starry-sky-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: 10000;
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            overflow: hidden;
+        }
+        
+        #star-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+        }
+
+        #poem-display-area {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        
+        #poem-content-wrapper {
+            max-width: 700px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0.95);
+            margin: auto; 
+            padding: 80px 0; 
+        }
+
+        /* Estilo del Título */
+        .poem-final-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #f1c40f;
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.8);
+            opacity: 0;
+            transform: scale(0.8) translateY(-30px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+        
+        .poem-final-title.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Estilo de las Líneas */
+        .poem-line {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: #fff;
+            margin: 6px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            text-align: center;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+        
+        .poem-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .poem-line strong {
+            color: #ff6b81;
+            font-weight: 700;
+        }
+
+        .highlight-yellow { color: #f1c40f; font-weight: 800; text-shadow: 1px 1px 0px rgba(0,0,0,0.1); }
+        .highlight-choco { color: #8c7ae6; font-weight: 800; }
+        
+        .note-box {
+            background-color: #ffeaa7;
+            border: 2px dashed #fdcb6e;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #d35400;
+            font-style: italic;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Estilo para las partículas que caen */
+        .particle {
+            position: fixed;
+            top: -15vh;
+            z-index: 9999; /* Z-index muy alto para que se vea sobre todo */
+            pointer-events: none;
+            animation: fall linear forwards;
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.3));
+        }
+        @keyframes fall {
+            to { transform: translateY(120vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- OVERLAY 1: DEDICATORIA PANTALLA COMPLETA -->
+    <div id="fullscreen-overlay">
+        <div class="overlay-content">
+            <p class="dedicatoria-text-full">
+                <span class="highlight-name">Jesica</span>,<br> 
+                te escribo esto para informarte que has alterado mi configuración de fábrica. Yo vivía tranquilo, siendo un tipo normal que no escribía versos, hasta que llegaste tú y me desordenaste las ideas.
+            </p>
+            <p class="dedicatoria-text-full">
+                Lo que vas a leer al final no es obra de un profesional, es obra de Jack que se esforzó muchísimo porque... bueno, digamos que inspiras cosas que ni yo sabía que tenía. Si rima mal, es culpa de los nervios que me das; si te gusta, es mérito mío.
+            </p>
+            <button class="btn btn-read-real" onclick="iniciarExperienciaPoema()">Leer poema 📜</button>
+        </div>
+    </div>
+
+    <!-- OVERLAY 2: CIELO ESTRELLADO + POEMA -->
+    <div id="starry-sky-container">
+        <canvas id="star-canvas"></canvas>
+        <div id="poem-display-area">
+            <div id="poem-content-wrapper">
+                <!-- Se inyecta aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TARJETA PRINCIPAL (PASOS 1, 2 Y 3) -->
+    <div class="card" id="main-card">
+        
+        <!-- PASO 1: INTRO -->
+        <div id="step-1" class="step-container active">
+            <div class="photo-area">😎</div>
+            <h1>¡Hola Jesica!</h1>
+            <p>Pasaba por aquí para recordarte algo muy importante...</p>
+            <button class="btn btn-reveal" onclick="mostrarIndirecta()">💡 Un dato curioso...</button>
+            <div id="zona-indirecta" class="indirecta-box">
+                <p class="indirecta-text">
+                    "Claramente tienes un gusto excelente para elegir amigos (mírame a mí, soy una joya). Pero tengo que admitir que, por una vez, yo tuve más suerte que tú al encontrarte.<br><br>
+                    ¡Feliz día de la amistad! 🌻🌻" 
+                </p>
+            </div>
+            <button id="btn-ver-regalo" class="btn btn-gift" onclick="irAVistaPrevia()">Ver Regalo 🎁</button>
+        </div>
+
+        <!-- PASO 2: VISTA PREVIA -->
+        <div id="step-preview" class="step-container">
+            <h1>¡Aquí están!</h1>
+            <p>Un envío especial solo para ti:</p>
+            <div class="static-container">
+                <div class="big-emoji">🌻</div>
+                <div class="big-emoji delay">🍫</div>
+            </div>
+            <p style="font-size: 0.9rem; padding: 0 10px;">
+                Te regalo <span class="highlight-yellow">flores amarillas 🌻</span> porque respeto las tradiciones, y <span class="highlight-choco">chocolates 🍫</span> porque sé que el camino a tu corazón (o al menos a tu buen humor) es el azúcar.
+            </p>
+            <button class="btn btn-receive" onclick="irAlDetalleFinal()">Recibir Flores y Chocolates 🤲</button>
+        </div>
+
+        <!-- PASO 3: FINAL (BOTÓN ETIQUETA) -->
+        <div id="step-final" class="step-container">
+            <h1>¡Detalle Virtual!</h1>
+            <p style="font-size: 0.85rem; background: #fff; padding: 5px; border-radius: 5px;">
+                Al ser código, estas flores nunca se marchitan y los chocolates tienen cero calorías.
+            </p>
+            <button id="btn-etiqueta" class="btn btn-poem" onclick="abrirDedicatoriaFullScreen()">🏷️ Los chocolates traían etiqueta...</button>
+            
+            <div class="note-box">
+                <strong>⚠️ ADVERTENCIA:</strong><br>
+                No intentes comerlos, saben a pantalla táctil. Si te quedas con el antojo, puedes presentar tu reclamo directamente con el programador... dice que él invita los de verdad si se lo piden bonito. 😉
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="musica-fondo" loop>
+        <source src="https://archive.org/download/CanonInD_201606/Canon%20in%20D.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        // --- DATOS DEL POEMA ---
+        const poemaTitulo = "La Variable Exógena";
+        
+        const poemaVersos = [
+            { text: "Llegaste a mi esquema sin pedir permiso,", type: "line" },
+            { text: "moviendo el piso que siempre reviso.", type: "line" },
+            { text: "Hablas en chino y yo en alemán,", type: "line" },
+            { text: "pero nos entendemos sin ningún plan.", type: "line", space: true }, 
+            
+            { text: "Eres mi calma y a la vez huracán,", type: "line" },
+            { text: "poniendo de cabeza todo mi afán.", type: "line" },
+            { text: "Y aunque la distancia se sienta fatal,", type: "line" },
+            { text: "lo que provocas... no es nada normal.", type: "line", space: true },
+            
+            { text: "No existe fórmula ni explicación,", type: "line" },
+            { text: "para este vuelco en mi corazón.", type: "line" },
+            { text: "No es lógica fría, ni vieja teoría,", type: "line" },
+            { text: "es que <strong>tú mejoras</strong> mi noche y mi día.", type: "line", space: true },
+            
+            { text: "Si soy de pensarlo antes de saltar,", type: "line" },
+            { text: "¿por qué contigo... me quiero arriesgar?", type: "line" },
+            { text: "Si el riesgo es alto, me vuelvo optimista...", type: "line" },
+            { text: "Porque tienes tendencia... al alza en mi lista. ❤️🌻", type: "line", special: true }
+        ];
+
+        // -- Lógica de Audio --
+        const audio = document.getElementById('musica-fondo');
+        let audioIntentado = false;
+
+        function intentarAudio() {
+            if (!audioIntentado && audio) {
+                audio.volume = 0.3;
+                audio.play().catch(e => console.log("Esperando interacción"));
+                audioIntentado = true;
+            }
+        }
+
+        // -- Navegación Básica --
+        function mostrarIndirecta() {
+            intentarAudio(); 
+            const caja = document.getElementById('zona-indirecta');
+            const btnReveal = document.querySelector('.btn-reveal');
+            const btnRegalo = document.getElementById('btn-ver-regalo');
+
+            if (caja.style.display !== 'block') {
+                caja.style.display = 'block';
+                btnReveal.innerText = "¡Eres lo máximo! 🥂";
+                btnReveal.style.background = "#bdc3c7";
+                btnReveal.style.color = "#2c3e50";
+                btnReveal.style.cursor = "default";
+                setTimeout(() => {
+                    btnRegalo.style.display = 'inline-block';
+                    btnRegalo.style.animation = 'fadeIn 0.5s ease';
+                }, 600);
+            }
+        }
+
+        function cambiarPaso(idActual, idSiguiente) {
+            const actual = document.getElementById(idActual);
+            const siguiente = document.getElementById(idSiguiente);
+            actual.style.opacity = '0';
+            actual.style.transform = 'translateY(-20px)';
+            setTimeout(() => {
+                actual.classList.remove('active');
+                actual.classList.add('hidden'); 
+                siguiente.classList.remove('hidden');
+                siguiente.classList.add('active');
+            }, 300);
+        }
+
+        function irAVistaPrevia() { cambiarPaso('step-1', 'step-preview'); }
+
+        function irAlDetalleFinal() {
+            const body = document.body;
+            cambiarPaso('step-preview', 'step-final');
+            setTimeout(() => {
+                body.classList.add('warm-mode');
+                lanzarRegalosGigantes();
+            }, 300);
+        }
+
+        function lanzarRegalosGigantes() {
+            // Aumentamos significativamente la cantidad (de 15 a 50)
+            const cantidad = 50;
+            for(let i=0; i < cantidad; i++) {
+                // Pequeño retardo entre cada uno para que no salgan en bloque
+                setTimeout(crearParticula, i * 80); 
+            }
+        }
+
+        function crearParticula() {
+            // Arreglo SOLO con Girasoles y Chocolates
+            const emojis = ['🌻', '🍫', '🌻', '🍫', '🌻', '🍫', '🌻', '🍫']; 
+            
+            const p = document.createElement('div');
+            p.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            p.className = 'particle';            // Posición aleatoria en el eje X (ancho de pantalla)
+            p.style.left = Math.random() * 100 + "vw";
+            
+            // Tamaño aleatorio para variedad
+            p.style.fontSize = (Math.random() * 60 + 70) + 'px';
+            
+            // Duración aleatoria de la caída
+            p.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(p);
+
+            // Eliminar del DOM al terminar la animación para no saturar memoria
+            setTimeout(() => {
+                p.remove();
+            }, 5000);
+        }
+
+        // -- Funciones de Overlay y Poema --
+
+        function abrirDedicatoriaFullScreen() {
+            const overlay = document.getElementById('fullscreen-overlay');
+            overlay.style.display = 'flex';
+            // Pequeño delay para permitir la transición de opacidad
+            setTimeout(() => {
+                overlay.style.opacity = '1';
+            }, 50);
+        }
+
+        function iniciarExperienciaPoema() {
+            // 1. Ocultar la dedicatoria
+            const overlayDedicatoria = document.getElementById('fullscreen-overlay');
+            overlayDedicatoria.style.opacity = '0';
+            
+            setTimeout(() => {
+                overlayDedicatoria.style.display = 'none';
+                
+                // 2. Mostrar el contenedor del cielo estrellado
+                const skyContainer = document.getElementById('starry-sky-container');
+                skyContainer.style.display = 'block';
+                
+                // Iniciar animación de estrellas
+                initStars();
+                
+                setTimeout(() => {
+                    skyContainer.style.opacity = '1';
+                    // 3. Comenzar a mostrar el poema
+                    mostrarPoema();
+                }, 100);
+            }, 800);
+        }
+
+        // -- Lógica del Cielo Estrellado (Canvas) --
+        let canvas, ctx, w, h;
+        let stars = [];
+        const starCount = 150; // Cantidad de estrellas
+
+        function initStars() {
+            canvas = document.getElementById('star-canvas');
+            ctx = canvas.getContext('2d');
+            
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // Crear estrellas iniciales
+            for (let i = 0; i < starCount; i++) {
+                stars.push(new Star());
+            }
+            
+            animateStars();
+        }
+
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        class Star {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.z = Math.random() * 2 + 0.5; // Profundidad/Velocidad
+                this.size = Math.random() * 1.5;
+                this.opacity = Math.random();
+                this.fadeDir = 0.01 + Math.random() * 0.02;
+            }
+            
+            update() {
+                // Movimiento suave hacia arriba (efecto flotante)
+                this.y -= this.z * 0.3;
+                
+                // Efecto parpadeo
+                this.opacity += this.fadeDir;
+                if (this.opacity >= 1 || this.opacity <= 0.2) {
+                    this.fadeDir = -this.fadeDir;
+                }
+                
+                // Reiniciar si sale de la pantalla
+                if (this.y < 0) {
+                    this.y = h;
+                    this.x = Math.random() * w;
+                }
+            }
+            
+            draw() {
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, w, h);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animateStars);
+        }
+        // -- Lógica para mostrar el Poema paso a paso --
+
+        function mostrarPoema() {
+            const container = document.getElementById('poem-content-wrapper');
+            container.innerHTML = ''; // Limpiar por si acaso
+
+            // Crear Título
+            const titulo = document.createElement('h2');
+            titulo.innerText = poemaTitulo;
+            titulo.className = 'poem-final-title';
+            container.appendChild(titulo);
+
+            // Mostrar título primero
+            setTimeout(() => {
+                titulo.classList.add('visible');
+            }, 500);
+
+            // Calcular tiempos para los versos
+            let delayBase = 2000; // Empezar después del título
+
+            poemaVersos.forEach((verso, index) => {
+                // Crear elemento
+                const p = document.createElement('p');
+                p.className = 'poem-line';
+                p.innerHTML = verso.text; // Usar innerHTML para leer <strong>
+                
+                if (verso.space) {
+                    p.style.marginBottom = "25px"; // Espacio extra entre estrofas
+                }
+                
+                if (verso.special) {
+                    p.style.fontSize = "1.2rem";
+                    p.style.marginTop = "30px";
+                    p.style.color = "#ff6b81"; // Color especial final
+                }
+
+                container.appendChild(p);
+
+                // Programar aparición
+                setTimeout(() => {
+                    p.classList.add('visible');
+                    // Auto scroll suave hacia abajo si es necesario
+                    p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, delayBase);
+
+                // Incrementar delay para la siguiente línea
+                // Leemos más rápido las líneas cortas, damos pausa en estrofas
+                delayBase += 2500; 
+            });
+        }
+
+    </script>
+</body>
+</html>
